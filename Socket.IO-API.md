@@ -1,0 +1,20 @@
+# Socket.IO API messages
+## Error handling
+When an emitted message causes an error, the returned object from the callback contains the property `error: "error message here"`, example: `{ error: "Invalid game id" }`
+
+## Messages that can be sent to the Socket.IO API
+
+Message name | Description | Message data | Callback
+--- | --- | --- | ---
+`newgame` | Generates a new game ID, starts a new game and makes the client the host of the game | none | Returns `{ gameID: "ABCDE" }` 
+`joingame` | Joins an existing game | `{ gameID: "ABCDE", username: "my-user" }` | Returns `{ gameState: "joined game's current state" }`
+`updateGameState` | Changes the state of the current game. Client must be the host of the game. Sends a `gameStateChanged` message to all clients in the game. | `{ gameState: "new game state" }` | Returns `{ message: "ok" }`
+`game-message` | General purpose message for the React app and Unity app to send messages to each other about events happening in the game | `{ action: "action name", /* other properties as needed */ }` | Returns `{ message: "ok" }`
+
+## Messages that can be received from the Socket.IO API
+Message name | Description | Message data
+--- | --- | --- 
+`playerConnect` | When a player connects to the current game | `{ username: "player's username" }`
+`playerDisconnect` | When a player disconnects to the current game | `{ username: "player's username" }`
+`gameStateChanged` | When the current game's state changes. Caused by the game's host sending a `updateGameState` message | `{ gameState: "the new game state" }`
+`game-message` | General purpose message for the React app and Unity app to send messages to each other about events happening in the game |  `{ action: "action name", username: "user who sent the message", /* other properties as needed */ }`
