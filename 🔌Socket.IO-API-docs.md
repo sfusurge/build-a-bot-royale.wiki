@@ -25,6 +25,8 @@ When receiving a game-message, there will also be the property `{ username: "sen
 action | description | properties
 --- | --- | ---
 `submitrobot` | When a user submits their built robot | `{ parts: [/* list of parts the robot is made of. See Robot parts format section */] }`
+`currentParts` | When a part is destroyed | `{ parts: [/* list of parts the robot is made of. See Robot parts format section */] 
+name: /* name of the gameObject whose parts are being sent. */}`
 
 ## Robot parts format
 Specifying a robot is done by sending an array of parts, each part has the following properties:
